@@ -1,7 +1,110 @@
+## Table of contents
+<ol>
+  <li><a href="#introduction">Introduction</a></li>
+  <li><a href="#database-and-a-brief-history">Database and a brief history</a></li>
+  <li><a href="#models-and-relationship">Models and Relationship</a>
+  <details>
+    <summary>List of models (27)</summary>
+    <ol>
+      <li type="1"><a href="#allocationlog">AllocationLog</a></li>
+      <li type="1"><a href="#building">Building</a></li>
+      <li type="1"><a href="#calendar">Calendar</a></li>
+      <li type="1"><a href="#calendarholidaycategorylink">CalendarHolidayCategoryLink</a></li>
+      <li type="1"><a href="#classcalendarlink">ClassCalendarLink</a></li>
+      <li type="1"><a href="#class">Class</a></li>
+      <li type="1"><a href="#classroom">Classroom</a></li>
+      <li type="1"><a href="#classroomsolicitation">ClassroomSolicitation</a></li>
+      <li type="1"><a href="#forum">Forum</a></li>
+      <li type="1"><a href="#forumpostreactslink">ForumPostReactsLink</a></li>
+      <li type="1"><a href="#forumpostreportlink">ForumPostReportLink</a></li>
+      <li type="1"><a href="#groupclassroomlink">GroupClassroomLink</a></li>
+      <li type="1"><a href="#group">Group</a></li>
+      <li type="1"><a href="#groupuserlink">GroupUserLink</a></li>
+      <li type="1"><a href="#holidaycategory">HolidayCategory</a></li>
+      <li type="1"><a href="#holiday">Holiday</a></li>
+      <li type="1"><a href="#institutionalevent">InstitutionalEvent</a></li>
+      <li type="1"><a href="#intentionalconflict">IntentionalConflict</a></li>
+      <li type="1"><a href="#mobilecomments">MobileComments</a></li>
+      <li type="1"><a href="#mobileuser">MobileUser</a></li>
+      <li type="1"><a href="#occurrence">Occurrence</a></li>
+      <li type="1"><a href="#reservation">Reservation</a></li>
+      <li type="1"><a href="#schedule">Schedule</a></li>
+      <li type="1"><a href="#subjectbuildinglink">SubjectBuildingLink</a></li>
+      <li type="1"><a href="#subject">Subject</a></li>
+      <li type="1"><a href="#userbuildinglink">UserBuildingLink</a></li>
+      <li type="1"><a href="#user">User</a></li>
+    </ol>
+   </details>
+  </li>
+</ol>
+
 ## Introduction
 
-Here we find a documentation about how we use a database, what type of database and why, how is the data relationship on our project and other decisions made. For EER diagrams we use [Lucid](https://lucid.app) to help us, again we uses [PostgreSQL](https://www.postgresql.org/) as our relational database.
+Here we find a documentation about how we use a database, what type of database and why, how is the data relationship on our project and other decisions made. Also we have a explanation of how we work, the rules and standards for migration etc. For ER diagrams we use [Lucid](https://lucid.app) to help us, again we uses [PostgreSQL](https://www.postgresql.org/) as our relational database.
 
-## Database
+## Database and a brief history
 
-Initially the project used [MongoDB](https://www.mongodb.com/) as database,  MongoDB is a non-relational database oriented by documents, this approach works good until more requirements and features come, initially we are not interest on dealing with  
+Initially the project used [MongoDB](https://www.mongodb.com/) as database,  MongoDB is a non-relational database oriented by documents, this approach works good until more requirements and features come, initially we are not interest on dealing with punctual reservations and only allocate intervals, the concept of recurrence doesn't exists and we work with events with start and end dates, also the concept of subject also not exists, everything is saved as a big event with all data used on allocation. As the time comes up we need to deal with the concept of occurrences and schedules, calendars, reservations, so we need to refactoring the way the data are related.
+
+The data are deeply related and we are using a non-relational database, so we concludes that we need to change to a relational database and PostgreSQL was chosen, this change was a huge refactoring so we also changes the stack used on backend (a history of this migration can be read at [backend wiki page](https://github.com/PCS-Poli-USP/USPolis-Admin/wiki/Backend)).
+
+## Models and Relationship
+
+Here the USPolis Entity Relationship Diagram, below is a explanation of every model that we use, we describes the columns, constrains, unique constrains, index, triggers etc. We also explains project rules and their consequences.
+
+![USPolis Diagrams - USPolis ER Diagram](https://github.com/user-attachments/assets/f5cf29e0-9aae-4434-9439-ce18b474355b)
+
+### AllocationLog
+
+### Building
+
+### Calendar
+
+### CalendarHolidayCategoryLink
+
+### ClassCalendarLink
+
+### Class
+
+### Classroom
+
+### ClassroomSolicitation
+
+### Forum
+
+### ForumPostReactsLink
+
+### ForumPostReportLink
+
+### GroupClassroomLink
+
+### Group
+
+### GroupUserLink
+
+### HolidayCategory
+
+### Holiday
+
+### InstitutionalEvent
+
+### IntentionalConflict
+
+### MobileComments
+
+### MobileUser
+
+### Occurrence
+
+### Reservation
+
+### Schedule
+
+### Subject
+
+### UserBuildingLink
+
+### User
+
+
+
