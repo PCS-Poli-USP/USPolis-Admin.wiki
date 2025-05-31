@@ -56,9 +56,37 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 
 ### AllocationLog
 
+|  Column Name  |  Data Type | Nullable |       Unique       |     Foreign Key    |
+|:-------------:|:----------:|:--------:|:------------------:|:------------------:|
+|       id      |   SERIAL   |          | :white_check_mark: |                    |
+|  modified_by  |   VARCHAR  |          |                    |                    |
+|  modified_at  |  TIMESTAMP |          |                    |                    |
+|     action    | ActionType |          |                    |                    |
+| old_classroom |   VARCHAR  |          |                    |                    |
+|  old_building |   VARCHAR  |          |                    |                    |
+| new_classroom |   VARCHAR  |          |                    |                    |
+|  new_building |   VARCHAR  |          |                    |                    |
+|  schedule_id  |     INT    |          |                    | :white_check_mark: |
+
+
 ### Building
 
+|  Column Name  | Data Type |      Nullable      |       Unique       |     Foreign Key    |
+|:-------------:|:---------:|:------------------:|:------------------:|:------------------:|
+|       id      |   SERIAL  |                    | :white_check_mark: |                    |
+|      name     |  VARCHAR  |                    | :white_check_mark: |                    |
+| created_by_id |    INT    | :white_check_mark: |                    | :white_check_mark: |
+|   updated_at  |    INT    |                    |                    |                    |
+| main_group_id |  VARCHAR  | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+
 ### Calendar
+
+|  Column Name  | Data Type | Nullable |       Unique       |     Foreign Key    |
+|:-------------:|:---------:|:--------:|:------------------:|:------------------:|
+|       id      |   SERIAL  |          | :white_check_mark: |                    |
+|      name     |  VARCHAR  |          |                    |                    |
+| created_by_id |    INT    |          |                    | :white_check_mark: |
+|      year     |    INT    |          |                    |                    |
 
 ### CalendarHolidayCategoryLink
 
