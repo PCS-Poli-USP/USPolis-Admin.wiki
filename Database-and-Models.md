@@ -94,9 +94,63 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 
 ### Class
 
+|     Column Name    |    Data Type    | Nullable |       Unique       |     Foreign Key    |
+|:------------------:|:---------------:|:--------:|:------------------:|:------------------:|
+|         id         |      SERIAL     |          | :white_check_mark: |                    |
+|     start_date     |     VARCHAR     |          |                    |                    |
+|      end_date      |       INT       |          |                    |                    |
+|        code        |       INT       |          |                    |                    |
+|     professors     |  VARCHAR ARRAY  |          |                    |                    |
+|        type        |    ClassType    |          |                    |                    |
+|      vacancies     |       INT       |          |                    |                    |
+| air_conditionating |       BOOL      |          |                    |                    |
+|    accessibility   |       BOOL      |          |                    |                    |
+| ignore_to_allocate |       BOOL      |          |                    |                    |
+|   full_allocated   |       BOOL      |          |                    |                    |
+|     updated_at     |    TIMESTAMP    |          |                    |                    |
+|     subject_id     |       INT       |          |                    | :white_check_mark: |
+|     audiovisual    | AudioVisualType |          |                    |                    |
+
 ### Classroom
 
+|    Column Name   |    Data Type    | Nullable |       Unique       |     Foreign Key    |
+|:----------------:|:---------------:|:--------:|:------------------:|:------------------:|
+|        id        |      SERIAL     |          | :white_check_mark: |                    |
+|       name       |     VARCHAR     |          |                    |                    |
+|     capacity     |       INT       |          |                    |                    |
+|       floor      |       INT       |          |                    |                    |
+|   accessibility  |       BOOL      |          |                    |                    |
+| air_conditioning |       BOOL      |          |                    |                    |
+|    updated_at    |    TIMESTAMP    |          |                    |                    |
+|   created_by_id  |       BOOL      |          |                    | :white_check_mark: |
+|    building_id   |       INT       |          |                    | :white_check_mark: |
+|    audiovisual   | AudioVisualType |          |                    |                    |
+
 ### ClassroomSolicitation
+
+|     Column Name    |    Data Type    |      Nullable      |       Unique       | Foreign Key |
+|:------------------:|:---------------:|:------------------:|:------------------:|:-----------:|
+|         id         |      SERIAL     |                    | :white_check_mark: |             |
+|    classroom_id    |       INT       | :white_check_mark: |                    |             |
+| required_classroom |       BOOL      |                    |                    |             |
+|     building_id    |       INT       |                    |                    |             |
+|       user_id      |       INT       |                    |                    |             |
+|   reservation_id   |       INT       | :white_check_mark: |                    |             |
+|       reason       |     VARCHAR     | :white_check_mark: |                    |             |
+|  reservation_title |     VARCHAR     |                    |                    |             |
+|  reservation_type  | ReservationType |                    |                    |             |
+|        dates       |    DATE ARRAY   |                    |                    |             |
+|     start_time     |       TIME      | :white_check_mark: |                    |             |
+|      end_time      |       TIME      | :white_check_mark: |                    |             |
+|      capacity      |       INT       |                    |                    |             |
+|      approved      |       BOOL      |                    |                    |             |
+|       denied       |       BOOL      |                    |                    |             |
+|       closed       |       BOOL      |                    |                    |             |
+|      closed_by     |     VARCHAR     | :white_check_mark: |                    |             |
+|     created_at     |    TIMESTAMP    |                    |                    |             |
+|     updated_at     |    TIMESTAMP    |                    |                    |             |
+|       deleted      |       BOOL      |                    |                    |             |
+|     deleted_by     |     VARCHAR     | :white_check_mark: |                    |             |
 
 ### Forum
 
@@ -108,11 +162,35 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 
 ### Group
 
+| Column Name | Data Type | Nullable |       Unique       |     Foreign Key    |
+|:-----------:|:---------:|:--------:|:------------------:|:------------------:|
+|      id     |   SERIAL  |          | :white_check_mark: |                    |
+|     name    |  VARCHAR  |          |                    |                    |
+|  updated_at | TIMESTAMP |          |                    |                    |
+|  created_at | TIMESTAMP |          |                    |                    |
+| building_id |    INT    |          |                    | :white_check_mark: |
+
 ### GroupUserLink
 
 ### HolidayCategory
 
+|  Column Name  | Data Type | Nullable |       Unique       |     Foreign Key    |
+|:-------------:|:---------:|:--------:|:------------------:|:------------------:|
+|       id      |   SERIAL  |          | :white_check_mark: |                    |
+|      name     |  VARCHAR  |          |                    |                    |
+| created_by_id |    INT    |          |                    | :white_check_mark: |
+|      year     |    INT    |          |                    |                    |
+
 ### Holiday
+
+|  Column Name  | Data Type | Nullable |       Unique       |     Foreign Key    |
+|:-------------:|:---------:|:--------:|:------------------:|:------------------:|
+|       id      |   SERIAL  |          | :white_check_mark: |                    |
+|      name     |  VARCHAR  |          |                    |                    |
+|      date     |    DATE   |          |                    | :white_check_mark: |
+|   updated_at  | TIMESTAMP |          |                    |                    |
+|  category_id  |    INT    |          |                    | :white_check_mark: |
+| created_by_id |    INT    |          |                    | :white_check_mark: |
 
 ### InstitutionalEvent
 
