@@ -77,8 +77,8 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 |       id      |   SERIAL  |                    | :white_check_mark: |                    |
 |      name     |  VARCHAR  |                    | :white_check_mark: |                    |
 | created_by_id |    INT    | :white_check_mark: |                    | :white_check_mark: |
-|   updated_at  |    INT    |                    |                    |                    |
-| main_group_id |  VARCHAR  | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+|   updated_at  | TIMESTAMP |                    |                    |                    |
+| main_group_id |    INT    | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 
 ### Calendar
 
@@ -98,9 +98,9 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 |     Column Name    |    Data Type    | Nullable |       Unique       |     Foreign Key    |
 |:------------------:|:---------------:|:--------:|:------------------:|:------------------:|
 |         id         |      SERIAL     |          | :white_check_mark: |                    |
-|     start_date     |     VARCHAR     |          |                    |                    |
-|      end_date      |       INT       |          |                    |                    |
-|        code        |       INT       |          |                    |                    |
+|     start_date     |       DATE      |          |                    |                    |
+|      end_date      |       DATE      |          |                    |                    |
+|        code        |     VARCHAR     |          |                    |                    |
 |     professors     |  VARCHAR ARRAY  |          |                    |                    |
 |        type        |    ClassType    |          |                    |                    |
 |      vacancies     |       INT       |          |                    |                    |
@@ -123,7 +123,7 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 |   accessibility  |       BOOL      |          |                    |                    |
 | air_conditioning |       BOOL      |          |                    |                    |
 |    updated_at    |    TIMESTAMP    |          |                    |                    |
-|   created_by_id  |       BOOL      |          |                    | :white_check_mark: |
+|   created_by_id  |       INT       |          |                    | :white_check_mark: |
 |    building_id   |       INT       |          |                    | :white_check_mark: |
 |    audiovisual   | AudioVisualType |          |                    |                    |
 
@@ -132,11 +132,11 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 |     Column Name    |    Data Type    |      Nullable      |       Unique       | Foreign Key |
 |:------------------:|:---------------:|:------------------:|:------------------:|:-----------:|
 |         id         |      SERIAL     |                    | :white_check_mark: |             |
-|    classroom_id    |       INT       | :white_check_mark: |                    |             |
+|    classroom_id    |       INT       | :white_check_mark: |                    | :white_check_mark: |
 | required_classroom |       BOOL      |                    |                    |             |
-|     building_id    |       INT       |                    |                    |             |
-|       user_id      |       INT       |                    |                    |             |
-|   reservation_id   |       INT       | :white_check_mark: |                    |             |
+|     building_id    |       INT       |                    |                    | :white_check_mark: |
+|       user_id      |       INT       |                    |                    | :white_check_mark: |
+|   reservation_id   |       INT       | :white_check_mark: |                    | :white_check_mark: |
 |       reason       |     VARCHAR     | :white_check_mark: |                    |             |
 |  reservation_title |     VARCHAR     |                    |                    |             |
 |  reservation_type  | ReservationType |                    |                    |             |
@@ -188,7 +188,7 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 |:-------------:|:---------:|:--------:|:------------------:|:------------------:|
 |       id      |   SERIAL  |          | :white_check_mark: |                    |
 |      name     |  VARCHAR  |          |                    |                    |
-|      date     |    DATE   |          |                    | :white_check_mark: |
+|      date     |    DATE   |          |                    |                    |
 |   updated_at  | TIMESTAMP |          |                    |                    |
 |  category_id  |    INT    |          |                    | :white_check_mark: |
 | created_by_id |    INT    |          |                    | :white_check_mark: |
