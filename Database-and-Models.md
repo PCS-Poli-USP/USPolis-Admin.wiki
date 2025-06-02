@@ -52,6 +52,7 @@ The data are deeply related and we are using a non-relational database, so we co
 
 Here the USPolis Entity Relationship Diagram, below is a explanation of every model that we use, we describes the columns, constrains, unique constrains, index, triggers etc. We also explains project rules and their consequences.
 
+***Click on the image to zoom**
 [![USPolis Diagrams - USPolis ER Diagram](https://github.com/user-attachments/assets/f5cf29e0-9aae-4434-9439-ce18b474355b)](https://github.com/user-attachments/assets/f5cf29e0-9aae-4434-9439-ce18b474355b)
 
 ### AllocationLog
