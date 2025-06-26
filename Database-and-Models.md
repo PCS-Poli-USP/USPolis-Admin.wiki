@@ -44,9 +44,9 @@ Here we find a documentation about how we use a database, what type of database 
 
 ## Database and a brief history
 
-Initially the project used [MongoDB](https://www.mongodb.com/) as database,  MongoDB is a non-relational database oriented by documents, this approach works good until more requirements and features come, initially we are not interest on dealing with punctual reservations and only allocate intervals, the concept of recurrence doesn't exists and we work with events with start and end dates, also the concept of subject also not exists, everything is saved as a big event with all data used on allocation. As the time comes up we need to deal with the concept of occurrences and schedules, calendars, reservations, so we need to refactoring the way the data are related.
+Initially the project used [MongoDB](https://www.mongodb.com/) as database,  MongoDB is a non-relational database oriented by documents, this approach works good until more requirements and features come, initially we are not interest on dealing with punctual reservations and only allocate intervals, the concept of recurrence doesn't exists and we work with events with start and end dates, also the concept of subject not exists, everything is saved as a big event with all data used on allocation. As the time comes up we need to deal with the concept of occurrences and schedules, calendars, reservations, so we need to refactoring the way the data are related.
 
-The data are deeply related and we are using a non-relational database, so we concludes that we need to change to a relational database and PostgreSQL was chosen, this change was a huge refactoring so we also changes the stack used on backend (a history of this migration can be read at [backend wiki page](https://github.com/PCS-Poli-USP/USPolis-Admin/wiki/Backend)).
+The data are deeply related and we are using a non-relational database, so we concludes that we need to change to a relational database and PostgreSQL was choosen, this change was a huge refactoring so we also changes the stack used on backend (a history of this migration can be read at [backend wiki page](https://github.com/PCS-Poli-USP/USPolis-Admin/wiki/Backend)).
 
 ## Models and Relationship
 
