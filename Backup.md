@@ -10,7 +10,7 @@ Down bellow you will find how to config this libraries, also the config files, s
 
 ## How to perform a backup?
 
-### Configuration
+### Setup
 
 ### Commands
 
