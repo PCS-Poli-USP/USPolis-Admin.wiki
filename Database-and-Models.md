@@ -4,36 +4,40 @@
   <li><a href="#database-and-a-brief-history">Database and a brief history</a></li>
   <li><a href="#models-and-relationship">Models and Relationship</a>
   <details>
-    <summary>List of models (27)</summary>
+    <summary>List of models (32)</summary>
     <ol>
       <li type="1"><a href="#allocationlog">AllocationLog</a></li>
       <li type="1"><a href="#building">Building</a></li>
       <li type="1"><a href="#calendar">Calendar</a></li>
       <li type="1"><a href="#calendarholidaycategorylink">CalendarHolidayCategoryLink</a></li>
-      <li type="1"><a href="#classcalendarlink">ClassCalendarLink</a></li>
       <li type="1"><a href="#class">Class</a></li>
+      <li type="1"><a href="#classcalendarlink">ClassCalendarLink</a></li>
       <li type="1"><a href="#classroom">Classroom</a></li>
-      <li type="1"><a href="#forum">Forum</a></li>
+      <li type="1"><a href="#comment">Comment</a></li>
+      <li type="1"><a href="#event">Event</a></li>
+      <li type="1"><a href="#exam">Exam</a></li>
+      <li type="1"><a href="#examclasslink">ExamClassLink</a></li>
+      <li type="1"><a href="#forumpost">ForumPost</a></li>
       <li type="1"><a href="#forumpostreactslink">ForumPostReactsLink</a></li>
       <li type="1"><a href="#forumpostreportlink">ForumPostReportLink</a></li>
-      <li type="1"><a href="#groupclassroomlink">GroupClassroomLink</a></li>
       <li type="1"><a href="#group">Group</a></li>
+      <li type="1"><a href="#groupclassroomlink">GroupClassroomLink</a></li>
       <li type="1"><a href="#groupuserlink">GroupUserLink</a></li>
-      <li type="1"><a href="#holidaycategory">HolidayCategory</a></li>
       <li type="1"><a href="#holiday">Holiday</a></li>
+      <li type="1"><a href="#holidaycategory">HolidayCategory</a></li>
       <li type="1"><a href="#institutionalevent">InstitutionalEvent</a></li>
       <li type="1"><a href="#intentionalconflict">IntentionalConflict</a></li>
-      <li type="1"><a href="#mobilecomments">MobileComments</a></li>
+      <li type="1"><a href="#meeting">Meeting</a></li>
       <li type="1"><a href="#mobileuser">MobileUser</a></li>
       <li type="1"><a href="#occurrence">Occurrence</a></li>
       <li type="1"><a href="#occurrencelabel">OccurrenceLabel</a></li>
       <li type="1"><a href="#reservation">Reservation</a></li>
       <li type="1"><a href="#schedule">Schedule</a></li>
       <li type="1"><a href="#solicitation">Solicitation</a></li>
-      <li type="1"><a href="#subjectbuildinglink">SubjectBuildingLink</a></li>
       <li type="1"><a href="#subject">Subject</a></li>
-      <li type="1"><a href="#userbuildinglink">UserBuildingLink</a></li>
+      <li type="1"><a href="#subjectbuildinglink">SubjectBuildingLink</a></li>
       <li type="1"><a href="#user">User</a></li>
+      <li type="1"><a href="#userbuildinglink">UserBuildingLink</a></li>
     </ol>
    </details>
   </li>
@@ -63,31 +67,39 @@ title: USPolis - Diagrama ER
 ---
 erDiagram
     User {
-        int id	PK
-        string email	UK
-        bool is_admin
-        string name
-        datetime updated_at
-        datetime last_visited
-        bool	receive_emails
+        int id	PK	"Not Null [x]"
+        string email UK	"Not Null [x]"
+        bool is_admin  "Not Null [x]"
+        string name  "Not Null [x]"
+        datetime updated_at  "Not Null [x]"
+        datetime last_visited  "Not Null [x]"
+        bool receive_emails  "Not Null [x]"
         int created_by_id	FK "Not Null [ ]"
     }
     User o|--o{ User : "user creator"
 
+    UserBuildingLink {
+        int building_id PK, FK	"Not Null [x]"
+        int user_id 	PK, FK	"Not Null [x]"
+    }
+    User ||--o{ UserBuildingLink : "User buildings"
+    Building || --o{ UserBuildingLink : "Building users"
+
 
     Group {
-        int id PK
-        string name
-        int building_id	FK
-        datetime updated_at
-        datetime created_at
+        int id PK		"Not Null [x]"
+        string name		"Not Null [x]"
+        int building_id	FK		"Not Null [x]"
+        datetime updated_at		"Not Null [x]"
+        datetime created_at		"Not Null [x]"
+        UNIQUE(building-id-name) unique_group_name_for_building "UniqueConstraint"
     }
     Group }o--|| Building : "Group building"
 
 
     GroupUserLink {
-        int group_id	PK, FK
-        int user_id		PK, FK
+        int group_id	PK, FK	"Not Null [x]"
+        int user_id		PK, FK	"Not Null [x]"
     }
     User o{--o{ GroupUserLink : "User groups"
     Group o{--o{ GroupUserLink : "Group users"
@@ -104,75 +116,90 @@ erDiagram
     Building }o--o| User : "Building creator"
 
 
+    Subject {
+        int id PK	"Not Null [x]"
+        string code UK	"Not Null [x]"
+        string name		"Not Null [x]"
+        string[] professors		"Not Null [x]"
+        SubjectType type		"Not Null [x]"
+        int class_credit		"Not Null [x]"
+        int work_credit		"Not Null [x]"
+    }
+
+
     SubjectBuildingLink {
-        int building_id PK, FK
-        int subject_id 	PK, FK
+        int building_id PK, FK	"Not Null [x]"
+        int subject_id 	PK, FK	"Not Null [x]"
     }
     Subject ||--o{ SubjectBuildingLink : "subject buildings"
     Building || --o{ SubjectBuildingLink : "building subjects"
 
 
-    Subject {
-        int id PK
-        string code UK
-        string name
-        string[] professors
-        SubjectType type
-        int class_credit
-        int work_credit
-    }
-
-
     Classroom {
-        int id PK
-        int building_id FK
-        string name
-        int capacity
-        int floor
-        bool accessibility
-        AudiovisualType audiovisual
-        bool air_conditioning
-        bool reservable
-        bool remote
-        string observation
-        datetime updated_at
-        int created_by_id FK
-        UNIQUE(name-building) unique_classroom_name_for_building
-    }
+        int id PK	"Not Null [x]"
+        int building_id FK	"Not Null [x]"
+        string name		"Not Null [x]"
+        int capacity		"Not Null [x]"
+        int floor		"Not Null [x]"
+        bool accessibility		"Not Null [x]"
+        AudiovisualType audiovisual		"Not Null [x]"
+        bool air_conditioning		"Not Null [x]"
+        bool reservable		"Not Null [x]"
+        bool remote		"Not Null [x]"
+        string observation		"Not Null [x]"
+        datetime updated_at		"Not Null [x]"
+        int created_by_id FK		"Not Null [x]"
+        UNIQUE(name-building) unique_classroom_name_for_building  "UniqueConstraint"
+     }
     Building ||--o{ Classroom : "building classrooms"
     User ||--o{ Classroom : "User classrooms"
 
+    GroupClassroomLink {
+        int group_id	PK, FK
+        int user_id		PK, FK
+    }
+    Classroom o{--o{ GroupClassroomLink : "Classroom groups"
+    Group o{--o{ GroupClassroomLink : "Group classrooms"
+
 
     "Class" {
-        int id PK
-        int subject_id FK
-        string code
-        string[] professors
-        date start_date
-        date end_date
-        int vacancies
-        bool air_conditionating
-        bool accessibility
-        AudiovisualType audiovisual
-        bool ignore_to_allocate
-        bool full_allocated
-        datetime updated_at
+        int id PK	"Not Null [x]"
+        int subject_id FK "Not Null [x]"
+        string code	"Not Null [x]"
+        string[] professors "Not Null [x]"
+        date start_date	"Not Null [x]"
+        date end_date	"Not Null [x]"
+        int vacancies	"Not Null [x]"
+        bool air_conditionating	"Not Null [x]"
+        bool accessibility	"Not Null [x]"
+        AudiovisualType audiovisual	"Not Null [x]"
+        bool ignore_to_allocate	"Not Null [x]"
+        bool full_allocated	"Not Null [x]"
+        datetime updated_at	"Not Null [x]"
+        UNIQUE(code-subject-id)	unique_class_code_for_subject	"UniqueConstraint"
     }
     "Class" }o--|| Subject : "Class subject"
 
+    ClassCalendarLink {
+        int calendar_id PK, FK	"Not Null [x]"
+        int holiday_category_id PK, FK	"Not Null [x]"
+    }
+    Calendar ||--o{ ClassCalendarLink : "Calendar classes"
+    "Class" ||--o{ ClassCalendarLink : "Class calendars"
+
 
     Solicitation {
-        int id	PK
-        int capacity
-        bool required_classroom
-        string closed_by
-        string deleted_by
-        datetime created_at
-        datetime updated_at
-        int solicited_classroom_id	FK
-        int building_id	FK
-        int reservation_id	FK
-        int user_id	FK
+        int id	PK	"Not Null [x]"
+        int capacity	"Not Null [x]"
+        bool required_classroom	"Not Null [x]"
+        string closed_by	"Not Null [ ]"
+        string deleted_by	"Not Null [ ]"
+        datetime created_at	"Not Null [x]"
+        datetime updated_at	"Not Null [x]"
+        int solicited_classroom_id	FK	"Not Null [ ]"
+        int building_id	FK	"Not Null [x]"
+        int reservation_id	FK	"Not Null [x]"
+        int user_id	FK	"Not Null [x]"
     }
     Solicitation }o--o| Classroom : "Solicited classroom"
     Solicitation }o--|| Building : "Building solicitations"
@@ -181,66 +208,66 @@ erDiagram
 
 
     Reservation {
-        int id PK
-        string title
-        ReservationType type
+        int id PK	"Not Null [x]"
+        string title	"Not Null [x]"
+        ReservationType type	"Not Null [x]"
         string reason	"Not Null [ ]"
         datetime updated_at  "Not Null [x]"
-        AudiovisualType audiovisual
-        int created_by_id FK
-        ReservationStatus status
+        AudiovisualType audiovisual	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        ReservationStatus status	"Not Null [x]"
     }
     User ||--o{ Reservation : "User reservations"
 
 
     Exam {
-        int id PK
-        int reservation_id	FK
-        int subject_id	FK
+        int id PK	"Not Null [x]"
+        int reservation_id	FK	"Not Null [x]"
+        int subject_id	FK	"Not Null [x]"
     }
     Exam }o--|| Subject : "Exam subject"
     Exam |o--|| Reservation : "Exam specialization"
 
 
     ExamClassLink {
-        int exam_id PK,FK
-        int class_id PK,FK
+        int exam_id PK,FK	"Not Null [x]"
+        int class_id PK,FK	"Not Null [x]"
     }
     Exam ||--o{ ExamClassLink : "Exam classes"
     "Class" ||--o{ ExamClassLink : "Class exams"
 
 
     Event {
-        int id PK
-        int reservation_id	FK
-        EventType type
+        int id PK	"Not Null [x]"
+        int reservation_id	FK	"Not Null [x]"
+        EventType type	"Not Null [x]"
         string link	 "Not Null [ ]"
     }
     Event |o--|| Reservation : "Event specialization"
 
 
     Meeting {
-        int id PK
-        int reservation_id	FK
+        int id PK	"Not Null [x]"
+        int reservation_id	FK	"Not Null [x]"
         string link	 "Not Null [ ]"
     }
     Meeting |o--|| Reservation : "Meeting specialization"
 
 
     Schedule {
-        int id PK
-        int* class_id FK
-        int* reservation_id FK
-        int* classroom_id	FK
-        date start_date
-        date end_date
-        time start_time
-        time end_time
-        WeekDay*	week_day
-        bool	allocated
-        Recurrence	recurrence
-        MonthWeek*	month_week
-        bool	all_day
+        int id PK	"Not Null [x]"
+        int* class_id FK	"Not Null [ ]"
+        int* reservation_id FK	"Not Null [ ]"
+        int* classroom_id	FK	"Not Null [ ]"
+        date start_date	"Not Null [x]"
+        date end_date	"Not Null [x]"
+        time start_time	"Not Null [x]"
+        time end_time	"Not Null [x]"
+        WeekDay*	week_day	"Not Null [ ]"
+        bool	allocated	"Not Null [x]"
+        Recurrence	recurrence	"Not Null [x]"
+        MonthWeek*	month_week	"Not Null [ ]"
+        bool	all_day	"Not Null [x]"
     }
     Schedule }|--o| "Class" : "Class schedules"
     Schedule ||--o| Reservation : "Reservation schedule"
@@ -248,88 +275,155 @@ erDiagram
 
 
     AllocationLog {
-        int id PK
-        string modified_by
-        datetime modified_at
-        ActionType	action
-        string old_classroom
-        string old_building
-        string new_classrom
-        string new_building
-        int schedule_id FK
+        int id PK	"Not Null [x]"
+        string modified_by	"Not Null [x]"
+        datetime modified_at	"Not Null [x]"
+        ActionType	action	"Not Null [x]"
+        string old_classroom	"Not Null [x]"
+        string old_building	"Not Null [x]"
+        string new_classrom	"Not Null [x]"
+        string new_building	"Not Null [x]"
+        int schedule_id FK	"Not Null [x]"
     }
     AllocationLog }o--|| Schedule : "Schedule allocation logs"
 
 
     Occurrence {
-        int		id	PK
-        time	start_time
-        time	end_time
-        date	date
-        int*	classroom_id FK
-        int		schedule_id	FK
+        int		id	PK	"Not Null [x]"
+        time	start_time	"Not Null [x]"
+        time	end_time	"Not Null [x]"
+        date	date	"Not Null [x]"
+        int*	classroom_id FK	"Not Null [ ]"
+        int		schedule_id	FK	"Not Null [x]"
     }
     Occurrence }o--|| Schedule : "occurrence schedule"
     Occurrence }o--o| Classroom : "occurrence classroom"
 
 
     OccurrenceLabel {
-        int	id	PK
-        int	occurrence_id FK,UK
-        string	label
+        int	id	PK	"Not Null [x]"
+        int	occurrence_id FK,UK	"Not Null [x]"
+        string	label	"Not Null [x]"
     }
     OccurrenceLabel |o--|| Occurrence : "occurrence label"
 
 
     IntentionalConflict {
-        int id PK
-        int first_occurrence_id	FK
-        int second_occurrence_id FK
-        UNIQUE(first-second-id) unique_occurrence_pair
+        int id PK	"Not Null [x]"
+        int first_occurrence_id	FK	"Not Null [x]"
+        int second_occurrence_id FK	"Not Null [x]"
+        UNIQUE(first-second-id) unique_occurrence_pair "UniqueConstraint"
     }
     IntentionalConflict }o--|| Occurrence : "Intentional Conflict"
     IntentionalConflict }o--|| Occurrence : "Intentional Conflict"
     
 
     Calendar {
-        int id	PK
-        string name
-        int year
-        int created_by_id FK
-        UNIQUE(name-year) unique_calendar_name_for_year
+        int id	PK	"Not Null [x]"
+        string name	"Not Null [x]"
+        int year	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        UNIQUE(name-year) unique_calendar_name_for_year	"UniqueConstraint"
     }
     Calendar }o--|| User : "User calendars"
 
 
     HolidayCategory {
-        int id PK
-        string name
-        int year
-        int created_by_id FK
-        UNIQUE(name-year) unique_holiday_category_name_for_year
+        int id PK	"Not Null [x]"
+        string name	"Not Null [x]"
+        int year	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        UNIQUE(name-year) unique_holiday_category_name_for_year	"UniqueConstraint"
     }
     HolidayCategory }o--|| Calendar : "Calendar categories"
     HolidayCategory }o--|| User : "User holidays categories"
 
 
     CalendarHolidayCategoryLink {
-        int calendar_id PK, FK
-        int holiday_category_id PK, FK
+        int calendar_id PK, FK	"Not Null [x]"
+        int holiday_category_id PK, FK	"Not Null [x]"
     }
     HolidayCategory ||--o{ CalendarHolidayCategoryLink : "HolidayCategory calendars"
     Calendar ||--o{ CalendarHolidayCategoryLink : "Calendars categories"
 
 
     Holiday {
-        int id	PK
-        string name
-        date date
-        int category_id	FK
-        int created_by_id FK
-        UNIQUE(date-category_id) unique_holiday_date_for_category
+        int id	PK	"Not Null [x]"
+        string name	"Not Null [x]"
+        date date	"Not Null [x]"
+        int category_id	FK	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        UNIQUE(date-category_id) unique_holiday_date_for_category	"UniqueConstraint"
     }
     Holiday }o--|| HolidayCategory : "Category holidays"
     Holiday }o--|| User : "User holidays"
+
+
+    MobileUser {
+        int id	PK	"Not Null [x]"
+        string sub	"Not Null [x]"
+        string email	"Not Null [x]"
+        string given_name	"Not Null [x]"
+        string family_name	"Not Null [x]"
+        string* picture_url "Not Null [ ]"
+    }
+
+
+    Comment {
+        int id	PK	"Not Null [x]"
+        string comment	"Not Null [x]"
+        string* email "Not Null [ ]"
+        int* created_by_id FK	"Not Null [ ]"
+    }
+    MobileUser ||--o{ Comment : "MobileUser comments"
+
+
+    ForumPost {
+        int id	PK	"Not Null [x]"
+        int subject_id FK	"Not Null [x]"
+        int* reply_of_post_id FK "Not Null [ ]"
+        string* content "Not Null [ ]"
+        datetime created_at "Not Null [x]"
+        int report_count "Not Null [x]"
+        int replies_count "Not Null [x]"
+        int likes_count "Not Null [x]"
+        int filter_tags "Not Null [x]"
+    }
+
+
+    ForumPostReactsLink {
+        int forum_post_id	PK, FK	"Not Null [x]"
+        int mobile_user_id PK, FK	"Not Null [x]"
+        bool post_like "Not Null [x]"
+    }
+    ForumPost }o--o{ ForumPostReactsLink : "ForumPost mobile users likes"
+    MobileUser }o--o{ ForumPostReactsLink : "MobileUser forum posts likes"
+
+
+    ForumPostReportLink {
+        int forum_post_id	PK, FK	"Not Null [x]"
+        int mobile_user_id PK, FK	"Not Null [x]"
+    }
+    ForumPost }o--o{ ForumPostReportLink : "ForumPost mobile users reports"
+    MobileUser }o--o{ ForumPostReportLink : "MobileUser forum posts reporteds"
+
+
+    InstitutionalEvent {
+        int id	PK	"Not Null [x]"
+        string title "Not Null [x]"
+        string description	"Not Null [x]"
+        string category		"Not Null [x]"
+        datetime	start	"Not Null [x]"
+        datetime	end	"Not Null [x]"
+        string*	location	"Not Null [ ]"
+        string* building	"Not Null [ ]"
+        string* classroom	"Not Null [ ]"
+        string*	external_link	"Not Null [ ]"
+        int likes	"Not Null [x]"
+        datetime	created_at	"Not Null [x]"
+    }
+
+
 ```
 
 
@@ -717,12 +811,19 @@ erDiagram
 ### Subject
 
 ```mermaid
-
-```
-
-### UserBuildingLink
-
-```mermaid
+---
+title: USPolis - Subject
+---
+erDiagram
+    Subject {
+        int id PK	"Not Null [x]"
+        string code UK	"Not Null [x]"
+        string name		"Not Null [x]"
+        string[] professors		"Not Null [x]"
+        SubjectType type		"Not Null [x]"
+        int class_credit		"Not Null [x]"
+        int work_credit		"Not Null [x]"
+    }
 ```
 
 ### User
