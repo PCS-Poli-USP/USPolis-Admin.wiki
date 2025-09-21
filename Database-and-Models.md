@@ -13,7 +13,6 @@
       <li type="1"><a href="#classcalendarlink">ClassCalendarLink</a></li>
       <li type="1"><a href="#class">Class</a></li>
       <li type="1"><a href="#classroom">Classroom</a></li>
-      <li type="1"><a href="#classroomsolicitation">ClassroomSolicitation</a></li>
       <li type="1"><a href="#forum">Forum</a></li>
       <li type="1"><a href="#forumpostreactslink">ForumPostReactsLink</a></li>
       <li type="1"><a href="#forumpostreportlink">ForumPostReportLink</a></li>
@@ -27,8 +26,10 @@
       <li type="1"><a href="#mobilecomments">MobileComments</a></li>
       <li type="1"><a href="#mobileuser">MobileUser</a></li>
       <li type="1"><a href="#occurrence">Occurrence</a></li>
+      <li type="1"><a href="#occurrencelabel">OccurrenceLabel</a></li>
       <li type="1"><a href="#reservation">Reservation</a></li>
       <li type="1"><a href="#schedule">Schedule</a></li>
+      <li type="1"><a href="#solicitation">Solicitation</a></li>
       <li type="1"><a href="#subjectbuildinglink">SubjectBuildingLink</a></li>
       <li type="1"><a href="#subject">Subject</a></li>
       <li type="1"><a href="#userbuildinglink">UserBuildingLink</a></li>
@@ -36,6 +37,7 @@
     </ol>
    </details>
   </li>
+  <li><a href="#custom-types">Types</a>
 </ol>
 
 ## Introduction
@@ -55,163 +57,707 @@ Here the USPolis Entity Relationship Diagram, below is a explanation of every mo
 ***Click on the image to zoom**
 [![USPolis Diagrams - USPolis ER Diagram](https://github.com/user-attachments/assets/f5cf29e0-9aae-4434-9439-ce18b474355b)](https://github.com/user-attachments/assets/f5cf29e0-9aae-4434-9439-ce18b474355b)
 
+```mermaid
+---
+title: USPolis - Diagrama ER
+---
+erDiagram
+    User {
+        int id	PK
+        string email	UK
+        bool is_admin
+        string name
+        datetime updated_at
+        datetime last_visited
+        bool	receive_emails
+        int created_by_id	FK "Not Null [ ]"
+    }
+    User o|--o{ User : "user creator"
+
+
+    Group {
+        int id PK
+        string name
+        int building_id	FK
+        datetime updated_at
+        datetime created_at
+    }
+    Group }o--|| Building : "Group building"
+
+
+    GroupUserLink {
+        int group_id	PK, FK
+        int user_id		PK, FK
+    }
+    User o{--o{ GroupUserLink : "User groups"
+    Group o{--o{ GroupUserLink : "Group users"
+
+
+    Building {
+        int id	PK "Not Null [x]"
+        string name UK "Not Null [x]"
+        int created_by_id	FK "Not Null [ ]"
+        datetime updated_at "Not Null [x]"
+        int main_group_id	FK "Not Null [ ]"
+    }
+    Building |o--o| Group : "Building main group"
+    Building }o--o| User : "Building creator"
+
+
+    SubjectBuildingLink {
+        int building_id PK, FK
+        int subject_id 	PK, FK
+    }
+    Subject ||--o{ SubjectBuildingLink : "subject buildings"
+    Building || --o{ SubjectBuildingLink : "building subjects"
+
+
+    Subject {
+        int id PK
+        string code UK
+        string name
+        string[] professors
+        SubjectType type
+        int class_credit
+        int work_credit
+    }
+
+
+    Classroom {
+        int id PK
+        int building_id FK
+        string name
+        int capacity
+        int floor
+        bool accessibility
+        AudiovisualType audiovisual
+        bool air_conditioning
+        bool reservable
+        bool remote
+        string observation
+        datetime updated_at
+        int created_by_id FK
+        UNIQUE(name-building) unique_classroom_name_for_building
+    }
+    Building ||--o{ Classroom : "building classrooms"
+    User ||--o{ Classroom : "User classrooms"
+
+
+    "Class" {
+        int id PK
+        int subject_id FK
+        string code
+        string[] professors
+        date start_date
+        date end_date
+        int vacancies
+        bool air_conditionating
+        bool accessibility
+        AudiovisualType audiovisual
+        bool ignore_to_allocate
+        bool full_allocated
+        datetime updated_at
+    }
+    "Class" }o--|| Subject : "Class subject"
+
+
+    Solicitation {
+        int id	PK
+        int capacity
+        bool required_classroom
+        string closed_by
+        string deleted_by
+        datetime created_at
+        datetime updated_at
+        int solicited_classroom_id	FK
+        int building_id	FK
+        int reservation_id	FK
+        int user_id	FK
+    }
+    Solicitation }o--o| Classroom : "Solicited classroom"
+    Solicitation }o--|| Building : "Building solicitations"
+    Solicitation |o--|| Reservation : "Solicitation reservation"
+    Solicitation }o--|| User : "User solicitations"
+
+
+    Reservation {
+        int id PK
+        string title
+        ReservationType type
+        string reason	"Not Null [ ]"
+        datetime updated_at  "Not Null [x]"
+        AudiovisualType audiovisual
+        int created_by_id FK
+        ReservationStatus status
+    }
+    User ||--o{ Reservation : "User reservations"
+
+
+    Exam {
+        int id PK
+        int reservation_id	FK
+        int subject_id	FK
+    }
+    Exam }o--|| Subject : "Exam subject"
+    Exam |o--|| Reservation : "Exam specialization"
+
+
+    ExamClassLink {
+        int exam_id PK,FK
+        int class_id PK,FK
+    }
+    Exam ||--o{ ExamClassLink : "Exam classes"
+    "Class" ||--o{ ExamClassLink : "Class exams"
+
+
+    Event {
+        int id PK
+        int reservation_id	FK
+        EventType type
+        string link	 "Not Null [ ]"
+    }
+    Event |o--|| Reservation : "Event specialization"
+
+
+    Meeting {
+        int id PK
+        int reservation_id	FK
+        string link	 "Not Null [ ]"
+    }
+    Meeting |o--|| Reservation : "Meeting specialization"
+
+
+    Schedule {
+        int id PK
+        int* class_id FK
+        int* reservation_id FK
+        int* classroom_id	FK
+        date start_date
+        date end_date
+        time start_time
+        time end_time
+        WeekDay*	week_day
+        bool	allocated
+        Recurrence	recurrence
+        MonthWeek*	month_week
+        bool	all_day
+    }
+    Schedule }|--o| "Class" : "Class schedules"
+    Schedule ||--o| Reservation : "Reservation schedule"
+    Schedule }o--o| Classroom : "Schedule classroom"
+
+
+    AllocationLog {
+        int id PK
+        string modified_by
+        datetime modified_at
+        ActionType	action
+        string old_classroom
+        string old_building
+        string new_classrom
+        string new_building
+        int schedule_id FK
+    }
+    AllocationLog }o--|| Schedule : "Schedule allocation logs"
+
+
+    Occurrence {
+        int		id	PK
+        time	start_time
+        time	end_time
+        date	date
+        int*	classroom_id FK
+        int		schedule_id	FK
+    }
+    Occurrence }o--|| Schedule : "occurrence schedule"
+    Occurrence }o--o| Classroom : "occurrence classroom"
+
+
+    OccurrenceLabel {
+        int	id	PK
+        int	occurrence_id FK,UK
+        string	label
+    }
+    OccurrenceLabel |o--|| Occurrence : "occurrence label"
+
+
+    IntentionalConflict {
+        int id PK
+        int first_occurrence_id	FK
+        int second_occurrence_id FK
+        UNIQUE(first-second-id) unique_occurrence_pair
+    }
+    IntentionalConflict }o--|| Occurrence : "Intentional Conflict"
+    IntentionalConflict }o--|| Occurrence : "Intentional Conflict"
+    
+
+    Calendar {
+        int id	PK
+        string name
+        int year
+        int created_by_id FK
+        UNIQUE(name-year) unique_calendar_name_for_year
+    }
+    Calendar }o--|| User : "User calendars"
+
+
+    HolidayCategory {
+        int id PK
+        string name
+        int year
+        int created_by_id FK
+        UNIQUE(name-year) unique_holiday_category_name_for_year
+    }
+    HolidayCategory }o--|| Calendar : "Calendar categories"
+    HolidayCategory }o--|| User : "User holidays categories"
+
+
+    CalendarHolidayCategoryLink {
+        int calendar_id PK, FK
+        int holiday_category_id PK, FK
+    }
+    HolidayCategory ||--o{ CalendarHolidayCategoryLink : "HolidayCategory calendars"
+    Calendar ||--o{ CalendarHolidayCategoryLink : "Calendars categories"
+
+
+    Holiday {
+        int id	PK
+        string name
+        date date
+        int category_id	FK
+        int created_by_id FK
+        UNIQUE(date-category_id) unique_holiday_date_for_category
+    }
+    Holiday }o--|| HolidayCategory : "Category holidays"
+    Holiday }o--|| User : "User holidays"
+```
+
+
 ### AllocationLog
 
-|  Column Name  |  Data Type | Nullable |       Unique       |     Foreign Key    |
-|:-------------:|:----------:|:--------:|:------------------:|:------------------:|
-|       id      |   SERIAL   |          | :white_check_mark: |                    |
-|  modified_by  |   VARCHAR  |          |                    |                    |
-|  modified_at  |  TIMESTAMP |          |                    |                    |
-|     action    | ActionType |          |                    |                    |
-| old_classroom |   VARCHAR  |          |                    |                    |
-|  old_building |   VARCHAR  |          |                    |                    |
-| new_classroom |   VARCHAR  |          |                    |                    |
-|  new_building |   VARCHAR  |          |                    |                    |
-|  schedule_id  |     INT    |          |                    | :white_check_mark: |
+```mermaid
+---
+title: USPolis - AllocationLog
+---
+erDiagram
+    AllocationLog {
+        int id PK	"Not Null [x]"
+        string modified_by	"Not Null [x]"
+        datetime modified_at	"Not Null [x]"
+        ActionType	action	"Not Null [x]"
+        string old_classroom	"Not Null [x]"
+        string old_building	"Not Null [x]"
+        string new_classrom	"Not Null [x]"
+        string new_building	"Not Null [x]"
+        int schedule_id FK	"Not Null [x]"
+    }
+    AllocationLog }o--|| Schedule : "Schedule allocation logs"
+```
 
 
 ### Building
 
-|  Column Name  | Data Type |      Nullable      |       Unique       |     Foreign Key    |
-|:-------------:|:---------:|:------------------:|:------------------:|:------------------:|
-|       id      |   SERIAL  |                    | :white_check_mark: |                    |
-|      name     |  VARCHAR  |                    | :white_check_mark: |                    |
-| created_by_id |    INT    | :white_check_mark: |                    | :white_check_mark: |
-|   updated_at  | TIMESTAMP |                    |                    |                    |
-| main_group_id |    INT    | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+```mermaid
+---
+title: USPolis - Building
+---
+erDiagram
+    Building {
+        int id	PK "Not Null [x]"
+        string name UK "Not Null [x]"
+        int created_by_id	FK "Not Null [ ]"
+        datetime updated_at "Not Null [x]"
+        int main_group_id	FK "Not Null [ ]"
+    }
+    Building |o--o| Group : "Building main group"
+    Building }o--o| User : "Building creator"
+```
 
 ### Calendar
 
-|  Column Name  | Data Type | Nullable |       Unique       |     Foreign Key    |
-|:-------------:|:---------:|:--------:|:------------------:|:------------------:|
-|       id      |   SERIAL  |          | :white_check_mark: |                    |
-|      name     |  VARCHAR  |          |                    |                    |
-| created_by_id |    INT    |          |                    | :white_check_mark: |
-|      year     |    INT    |          |                    |                    |
+```mermaid
+---
+title: USPolis - Calendar
+---
+erDiagram
+    Calendar {
+        int id	PK	"Not Null [x]"
+        string name	"Not Null [x]"
+        int year	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        UNIQUE(name-year) unique_calendar_name_for_year	"UniqueConstraint"
+    }
+    Calendar }o--|| User : "User calendars"
+```
 
 ### CalendarHolidayCategoryLink
 
+```mermaid
+---
+title: USPolis - CalendarHolidayCategoryLink
+---
+erDiagram
+    CalendarHolidayCategoryLink {
+        int calendar_id PK, FK	"Not Null [x]"
+        int holiday_category_id PK, FK	"Not Null [x]"
+    }
+    HolidayCategory ||--o{ CalendarHolidayCategoryLink : "HolidayCategory calendars"
+    Calendar ||--o{ CalendarHolidayCategoryLink : "Calendars categories"
+```
+
 ### ClassCalendarLink
+
+```mermaid
+---
+title: USPolis - ClassCalendarLink
+---
+erDiagram
+    ClassCalendarLink {
+        int calendar_id PK, FK	"Not Null [x]"
+        int holiday_category_id PK, FK	"Not Null [x]"
+    }
+    Calendar ||--o{ ClassCalendarLink : "Calendar classes"
+    "Class" ||--o{ ClassCalendarLink : "Class calendars"
+```
 
 ### Class
 
-|     Column Name    |    Data Type    | Nullable |       Unique       |     Foreign Key    |
-|:------------------:|:---------------:|:--------:|:------------------:|:------------------:|
-|         id         |      SERIAL     |          | :white_check_mark: |                    |
-|     start_date     |       DATE      |          |                    |                    |
-|      end_date      |       DATE      |          |                    |                    |
-|        code        |     VARCHAR     |          |                    |                    |
-|     professors     |  VARCHAR ARRAY  |          |                    |                    |
-|        type        |    ClassType    |          |                    |                    |
-|      vacancies     |       INT       |          |                    |                    |
-| air_conditionating |       BOOL      |          |                    |                    |
-|    accessibility   |       BOOL      |          |                    |                    |
-| ignore_to_allocate |       BOOL      |          |                    |                    |
-|   full_allocated   |       BOOL      |          |                    |                    |
-|     updated_at     |    TIMESTAMP    |          |                    |                    |
-|     subject_id     |       INT       |          |                    | :white_check_mark: |
-|     audiovisual    | AudioVisualType |          |                    |                    |
+```mermaid
+---
+title: USPolis - Class
+---
+erDiagram
+    "Class" {
+        int id PK	"Not Null [x]"
+        int subject_id FK "Not Null [x]"
+        string code	"Not Null [x]"
+        string[] professors "Not Null [x]"
+        date start_date	"Not Null [x]"
+        date end_date	"Not Null [x]"
+        int vacancies	"Not Null [x]"
+        bool air_conditionating	"Not Null [x]"
+        bool accessibility	"Not Null [x]"
+        AudiovisualType audiovisual	"Not Null [x]"
+        bool ignore_to_allocate	"Not Null [x]"
+        bool full_allocated	"Not Null [x]"
+        datetime updated_at	"Not Null [x]"
+        UNIQUE(code-subject-id)	unique_class_code_for_subject	"UniqueConstraint"
+    }
+    "Class" }o--|| Subject : "Class subject"
+```
 
 ### Classroom
 
-|    Column Name   |    Data Type    | Nullable |       Unique       |     Foreign Key    |
-|:----------------:|:---------------:|:--------:|:------------------:|:------------------:|
-|        id        |      SERIAL     |          | :white_check_mark: |                    |
-|       name       |     VARCHAR     |          |                    |                    |
-|     capacity     |       INT       |          |                    |                    |
-|       floor      |       INT       |          |                    |                    |
-|   accessibility  |       BOOL      |          |                    |                    |
-| air_conditioning |       BOOL      |          |                    |                    |
-|    updated_at    |    TIMESTAMP    |          |                    |                    |
-|   created_by_id  |       INT       |          |                    | :white_check_mark: |
-|    building_id   |       INT       |          |                    | :white_check_mark: |
-|    audiovisual   | AudioVisualType |          |                    |                    |
-
-### ClassroomSolicitation
-
-|     Column Name    |    Data Type    |      Nullable      |       Unique       | Foreign Key |
-|:------------------:|:---------------:|:------------------:|:------------------:|:-----------:|
-|         id         |      SERIAL     |                    | :white_check_mark: |             |
-|    classroom_id    |       INT       | :white_check_mark: |                    | :white_check_mark: |
-| required_classroom |       BOOL      |                    |                    |             |
-|     building_id    |       INT       |                    |                    | :white_check_mark: |
-|       user_id      |       INT       |                    |                    | :white_check_mark: |
-|   reservation_id   |       INT       | :white_check_mark: |                    | :white_check_mark: |
-|       reason       |     VARCHAR     | :white_check_mark: |                    |             |
-|  reservation_title |     VARCHAR     |                    |                    |             |
-|  reservation_type  | ReservationType |                    |                    |             |
-|        dates       |    DATE ARRAY   |                    |                    |             |
-|     start_time     |       TIME      | :white_check_mark: |                    |             |
-|      end_time      |       TIME      | :white_check_mark: |                    |             |
-|      capacity      |       INT       |                    |                    |             |
-|      approved      |       BOOL      |                    |                    |             |
-|       denied       |       BOOL      |                    |                    |             |
-|       closed       |       BOOL      |                    |                    |             |
-|      closed_by     |     VARCHAR     | :white_check_mark: |                    |             |
-|     created_at     |    TIMESTAMP    |                    |                    |             |
-|     updated_at     |    TIMESTAMP    |                    |                    |             |
-|       deleted      |       BOOL      |                    |                    |             |
-|     deleted_by     |     VARCHAR     | :white_check_mark: |                    |             |
+```mermaid
+---
+title: USPolis - Classroom
+---
+erDiagram
+    Classroom {
+        int id PK	"Not Null [x]"
+        int building_id FK	"Not Null [x]"
+        string name		"Not Null [x]"
+        int capacity		"Not Null [x]"
+        int floor		"Not Null [x]"
+        bool accessibility		"Not Null [x]"
+        AudiovisualType audiovisual		"Not Null [x]"
+        bool air_conditioning		"Not Null [x]"
+        bool reservable		"Not Null [x]"
+        bool remote		"Not Null [x]"
+        string observation		"Not Null [x]"
+        datetime updated_at		"Not Null [x]"
+        int created_by_id FK		"Not Null [x]"
+        UNIQUE(name-building) unique_classroom_name_for_building  "UniqueConstraint"
+     }
+    Building ||--o{ Classroom : "building classrooms"
+    User ||--o{ Classroom : "User classrooms"
+```
 
 ### Forum
 
+```mermaid
+```
+
 ### ForumPostReactsLink
+
+```mermaid
+```
 
 ### ForumPostReportLink
 
-### GroupClassroomLink
+```mermaid
+```
 
 ### Group
 
-| Column Name | Data Type | Nullable |       Unique       |     Foreign Key    |
-|:-----------:|:---------:|:--------:|:------------------:|:------------------:|
-|      id     |   SERIAL  |          | :white_check_mark: |                    |
-|     name    |  VARCHAR  |          |                    |                    |
-|  updated_at | TIMESTAMP |          |                    |                    |
-|  created_at | TIMESTAMP |          |                    |                    |
-| building_id |    INT    |          |                    | :white_check_mark: |
+```mermaid
+---
+title: USPolis - Group
+---
+erDiagram
+    Group {
+        int id PK		"Not Null [x]"
+        string name		"Not Null [x]"
+        int building_id	FK		"Not Null [x]"
+        datetime updated_at		"Not Null [x]"
+        datetime created_at		"Not Null [x]"
+        UNIQUE(building-id-name) unique_group_name_for_building "UniqueConstraint"
+    }
+    Group }o--|| Building : "Group building"
+```
+
+### GroupClassroomLink
+
+```mermaid
+---
+title: USPolis - GroupClassroomLink
+---
+erDiagram
+    GroupClassroomLink {
+        int group_id	PK, FK
+        int user_id		PK, FK
+    }
+    Classroom o{--o{ GroupClassroomLink : "Classroom groups"
+    Group o{--o{ GroupClassroomLink : "Group classrooms"
+```
 
 ### GroupUserLink
 
-### HolidayCategory
-
-|  Column Name  | Data Type | Nullable |       Unique       |     Foreign Key    |
-|:-------------:|:---------:|:--------:|:------------------:|:------------------:|
-|       id      |   SERIAL  |          | :white_check_mark: |                    |
-|      name     |  VARCHAR  |          |                    |                    |
-| created_by_id |    INT    |          |                    | :white_check_mark: |
-|      year     |    INT    |          |                    |                    |
+```mermaid
+---
+title: USPolis - GroupUserLink
+---
+erDiagram
+    GroupUserLink {
+        int group_id	PK, FK	"Not Null [x]"
+        int user_id		PK, FK	"Not Null [x]"
+    }
+    User o{--o{ GroupUserLink : "User groups"
+    Group o{--o{ GroupUserLink : "Group users"
+```
 
 ### Holiday
 
-|  Column Name  | Data Type | Nullable |       Unique       |     Foreign Key    |
-|:-------------:|:---------:|:--------:|:------------------:|:------------------:|
-|       id      |   SERIAL  |          | :white_check_mark: |                    |
-|      name     |  VARCHAR  |          |                    |                    |
-|      date     |    DATE   |          |                    |                    |
-|   updated_at  | TIMESTAMP |          |                    |                    |
-|  category_id  |    INT    |          |                    | :white_check_mark: |
-| created_by_id |    INT    |          |                    | :white_check_mark: |
+```mermaid
+---
+title: USPolis - Holiday
+---
+erDiagram
+    Holiday {
+        int id	PK	"Not Null [x]"
+        string name	"Not Null [x]"
+        date date	"Not Null [x]"
+        int category_id	FK	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        UNIQUE(date-category_id) unique_holiday_date_for_category	"UniqueConstraint"
+    }
+    Holiday }o--|| HolidayCategory : "Category holidays"
+    Holiday }o--|| User : "User holidays"
+```
+
+### HolidayCategory
+
+```mermaid
+---
+title: USPolis - HolidayCategory
+---
+erDiagram
+    HolidayCategory {
+        int id PK	"Not Null [x]"
+        string name	"Not Null [x]"
+        int year	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        UNIQUE(name-year) unique_holiday_category_name_for_year	"UniqueConstraint"
+    }
+    HolidayCategory }o--|| Calendar : "Calendar categories"
+    HolidayCategory }o--|| User : "User holidays categories"
+```
+
 
 ### InstitutionalEvent
 
+```mermaid
+```
+
 ### IntentionalConflict
+
+```mermaid
+---
+title: USPolis - IntentionalConflict
+---
+erDiagram
+    IntentionalConflict {
+        int id PK	"Not Null [x]"
+        int first_occurrence_id	FK	"Not Null [x]"
+        int second_occurrence_id FK	"Not Null [x]"
+        UNIQUE(first-second-id) unique_occurrence_pair "UniqueConstraint"
+    }
+    IntentionalConflict }o--|| Occurrence : "Intentional Conflict"
+    IntentionalConflict }o--|| Occurrence : "Intentional Conflict"
+```
 
 ### MobileComments
 
+```mermaid
+```
+
 ### MobileUser
+
+```mermaid
+```
 
 ### Occurrence
 
+```mermaid
+---
+title: USPolis - Occurrence
+---
+erDiagram
+    Occurrence {
+        int		id	PK	"Not Null [x]"
+        time	start_time	"Not Null [x]"
+        time	end_time	"Not Null [x]"
+        date	date	"Not Null [x]"
+        int*	classroom_id FK	"Not Null [ ]"
+        int		schedule_id	FK	"Not Null [x]"
+    }
+    Occurrence }o--|| Schedule : "occurrence schedule"
+    Occurrence }o--o| Classroom : "occurrence classroom"
+```
+
+### OccurrenceLabel
+
+```mermaid
+---
+title: USPolis - OccurrenceLabel
+---
+erDiagram
+    OccurrenceLabel {
+        int	id	PK	"Not Null [x]"
+        int	occurrence_id FK,UK	"Not Null [x]"
+        string	label	"Not Null [x]"
+    }
+    OccurrenceLabel |o--|| Occurrence : "occurrence label"
+```
+
+
 ### Reservation
+
+```mermaid
+---
+title: USPolis - Reservation
+---
+erDiagram
+    Reservation {
+        int id PK	"Not Null [x]"
+        string title	"Not Null [x]"
+        ReservationType type	"Not Null [x]"
+        string reason	"Not Null [ ]"
+        datetime updated_at  "Not Null [x]"
+        AudiovisualType audiovisual	"Not Null [x]"
+        int created_by_id FK	"Not Null [x]"
+        ReservationStatus status	"Not Null [x]"
+    }
+    User ||--o{ Reservation : "User reservations"
+```
 
 ### Schedule
 
+```mermaid
+---
+title: USPolis - Schedule
+---
+erDiagram
+    Schedule {
+        int id PK	"Not Null [x]"
+        int* class_id FK	"Not Null [ ]"
+        int* reservation_id FK	"Not Null [ ]"
+        int* classroom_id	FK	"Not Null [ ]"
+        date start_date	"Not Null [x]"
+        date end_date	"Not Null [x]"
+        time start_time	"Not Null [x]"
+        time end_time	"Not Null [x]"
+        WeekDay*	week_day	"Not Null [ ]"
+        bool	allocated	"Not Null [x]"
+        Recurrence	recurrence	"Not Null [x]"
+        MonthWeek*	month_week	"Not Null [ ]"
+        bool	all_day	"Not Null [x]"
+    }
+    Schedule }|--o| "Class" : "Class schedules"
+    Schedule ||--o| Reservation : "Reservation schedule"
+    Schedule }o--o| Classroom : "Schedule classroom"
+```
+
+### Solicitation
+
+```mermaid
+---
+title: USPolis - Solicitation
+---
+erDiagram
+    Solicitation {
+        int id	PK	"Not Null [x]"
+        int capacity	"Not Null [x]"
+        bool required_classroom	"Not Null [x]"
+        string closed_by	"Not Null [ ]"
+        string deleted_by	"Not Null [ ]"
+        datetime created_at	"Not Null [x]"
+        datetime updated_at	"Not Null [x]"
+        int solicited_classroom_id	FK	"Not Null [ ]"
+        int building_id	FK	"Not Null [x]"
+        int reservation_id	FK	"Not Null [x]"
+        int user_id	FK	"Not Null [x]"
+    }
+    Solicitation }o--o| Classroom : "Solicited classroom"
+    Solicitation }o--|| Building : "Building solicitations"
+    Solicitation |o--|| Reservation : "Solicitation reservation"
+    Solicitation }o--|| User : "User solicitations"
+```
+
 ### Subject
+
+```mermaid
+
+```
 
 ### UserBuildingLink
 
+```mermaid
+```
+
 ### User
+
+```mermaid
+---
+title: USPolis - Subject
+---
+erDiagram
+    Subject {
+        int id PK	"Not Null [x]"
+        string code UK	"Not Null [x]"
+        string name		"Not Null [x]"
+        string[] professors		"Not Null [x]"
+        SubjectType type		"Not Null [x]"
+        int class_credit		"Not Null [x]"
+        int work_credit		"Not Null [x]"
+    }
+```
+
+### UserBuildingLink
+```mermaid
+---
+title: USPolis - UserBuildingLink
+---
+erDiagram
+    UserBuildingLink {
+        int building_id PK, FK	"Not Null [x]"
+        int user_id 	PK, FK	"Not Null [x]"
+    }
+    User ||--o{ UserBuildingLink : "User buildings"
+    Building || --o{ UserBuildingLink : "Building users"
+```
+
+## Custom Types
 
 
 
