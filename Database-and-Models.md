@@ -41,7 +41,23 @@
     </ol>
    </details>
   </li>
-  <li><a href="#custom-types">Types</a>
+  <li><a href="#data-types">Data Types</a>
+      <details>
+      <summary>List of data types (10)</summary>
+      <ol>
+        <li type="1"><a href="#actiontype">ActionType</a></li>
+        <li type="1"><a href="#audiovisualtype">AudiovisualType</a></li>
+        <li type="1"><a href="#classtype">ClassType</a></li>
+        <li type="1"><a href="#eventtype">EventType</a></li>
+        <li type="1"><a href="#monthweek">MonthWeek</a></li>
+        <li type="1"><a href="#recurrence">Recurrence</a></li>
+        <li type="1"><a href="#reservationstatus">ReservationStatus</a></li>
+        <li type="1"><a href="#reservationtype">ReservationType</a></li>
+        <li type="1"><a href="#subjectype">SubjectType</a></li>
+        <li type="1"><a href="#weekday">WeekDay</a></li>
+      </ol>
+     </details>
+  </li>
 </ol>
 
 ## Introduction
