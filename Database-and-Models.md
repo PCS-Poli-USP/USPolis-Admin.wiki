@@ -4,21 +4,44 @@
   <li><a href="#database-and-a-brief-history">Database and a brief history</a></li>
   <li><a href="#models-and-relationship">Models and Relationship</a>
   <details>
-    <summary>List of data types (10)</summary>
+    <summary>List of models (32)</summary>
     <ol>
-      <li type="1"><a href="#actiontype">ActionType</a></li>
-      <li type="1"><a href="#audiovisualtype">AudiovisualType</a></li>
-      <li type="1"><a href="#classtype">ClassType</a></li>
-      <li type="1"><a href="#eventtype">EventType</a></li>
-      <li type="1"><a href="#monthweek">MonthWeek</a></li>
-      <li type="1"><a href="#recurrence">Recurrence</a></li>
-      <li type="1"><a href="#reservationstatus">ReservationStatus</a></li>
-      <li type="1"><a href="#reservationtype">ReservationType</a></li>
-      <li type="1"><a href="#subjectype">SubjectType</a></li>
-      <li type="1"><a href="#weekday">WeekDay</a></li>
+      <li type="1"><a href="#allocationlog">AllocationLog</a></li>
+      <li type="1"><a href="#building">Building</a></li>
+      <li type="1"><a href="#calendar">Calendar</a></li>
+      <li type="1"><a href="#calendarholidaycategorylink">CalendarHolidayCategoryLink</a></li>
+      <li type="1"><a href="#class">Class</a></li>
+      <li type="1"><a href="#classcalendarlink">ClassCalendarLink</a></li>
+      <li type="1"><a href="#classroom">Classroom</a></li>
+      <li type="1"><a href="#comment">Comment</a></li>
+      <li type="1"><a href="#event">Event</a></li>
+      <li type="1"><a href="#exam">Exam</a></li>
+      <li type="1"><a href="#examclasslink">ExamClassLink</a></li>
+      <li type="1"><a href="#forumpost">ForumPost</a></li>
+      <li type="1"><a href="#forumpostreactslink">ForumPostReactsLink</a></li>
+      <li type="1"><a href="#forumpostreportlink">ForumPostReportLink</a></li>
+      <li type="1"><a href="#group">Group</a></li>
+      <li type="1"><a href="#groupclassroomlink">GroupClassroomLink</a></li>
+      <li type="1"><a href="#groupuserlink">GroupUserLink</a></li>
+      <li type="1"><a href="#holiday">Holiday</a></li>
+      <li type="1"><a href="#holidaycategory">HolidayCategory</a></li>
+      <li type="1"><a href="#institutionalevent">InstitutionalEvent</a></li>
+      <li type="1"><a href="#intentionalconflict">IntentionalConflict</a></li>
+      <li type="1"><a href="#meeting">Meeting</a></li>
+      <li type="1"><a href="#mobileuser">MobileUser</a></li>
+      <li type="1"><a href="#occurrence">Occurrence</a></li>
+      <li type="1"><a href="#occurrencelabel">OccurrenceLabel</a></li>
+      <li type="1"><a href="#reservation">Reservation</a></li>
+      <li type="1"><a href="#schedule">Schedule</a></li>
+      <li type="1"><a href="#solicitation">Solicitation</a></li>
+      <li type="1"><a href="#subject">Subject</a></li>
+      <li type="1"><a href="#subjectbuildinglink">SubjectBuildingLink</a></li>
+      <li type="1"><a href="#user">User</a></li>
+      <li type="1"><a href="#userbuildinglink">UserBuildingLink</a></li>
     </ol>
    </details>
- </a>
+  </li>
+  <li><a href="#custom-types">Types</a>
 </ol>
 
 ## Introduction
@@ -999,154 +1022,5 @@ erDiagram
 
 ## Custom Types
 
-### ActionType
-```mermaid
----
-title: USPolis - ActionType
----
-erDiagram
-    ActionType {
-        string ALLOCATE
-        string DEALLOCATE
-    }
-
-```
-
-### AudiovisualType
-```mermaid
----
-title: USPolis - AudiovisualType
----
-erDiagram
-    AudiovisualType {
-        string TV
-        string PROJECTOR
-        string NONE
-    }
-
-```
-
-### ClassType
-```mermaid
----
-title: USPolis - ClassType
----
-erDiagram
-    ClassType {
-        string PRACTIC
-        string THEORIC
-        string VINCULATED_THEORIC
-        string VINCULATED_PRACTIC
-    }
-
-```
-
-### EventType
-```mermaid
----
-title: USPolis - EventType
----
-erDiagram
-    EventType {
-        string TALK
-        string WORKSHOP
-        string SELECTION_PROCESS
-        string OTHER
-    }
-
-```
-
-### MonthWeek
-```mermaid
----
-title: USPolis - MonthWeek
----
-erDiagram
-    MonthWeek {
-        string FIRST
-        string SECOND
-        string THIRD
-        string LAST
-    }
-
-```
-
-### Recurrence
-```mermaid
----
-title: USPolis - Recurrence
----
-erDiagram
-    Recurrence {
-        string DAILY
-        string WEEKLY
-        string BIWEEKLY
-        string MONTHLY
-        string CUSTOM
-    }
-
-```
-
-### ReservationStatus
-```mermaid
----
-title: USPolis - ReservationStatus
----
-erDiagram
-    ReservationStatus {
-        string PENDING
-        string APPROVED
-        string DENIED
-        string CANCELLED
-        string DELETED
-    }
-
-```
-
-### ReservationType
-```mermaid
----
-title: USPolis - ReservationType
----
-erDiagram
-    ReservationType {
-        string EXAM
-        string MEETING
-        string EVENT
-    }
-
-```
-
-### SubjectType
-```mermaid
----
-title: USPolis - SubjectType
----
-erDiagram
-    SubjectType {
-        string BIANNUAL
-        string FOUR_MONTHLY
-        string POSTGRADUATE
-        string OTHER
-    }
-
-```
 
 
-### WeekDay
-```mermaid
----
-title: USPolis - WeekDay
----
-erDiagram
-    WeekDay {
-        string MONDAY
-        string TUESDAY
-        string WEDNESDAY
-        string THURSDAY
-        string FRIDAY
-        string SATURDAY
-        string SUNDAY
-    }
-
-```
