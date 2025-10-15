@@ -2,7 +2,7 @@ Currently is only in Portuguese, sorry!
 
 # Configurando o ambiente
 
-A seguir encontra-se um tutorial de como instalar todas as depedências e configurações necessárias para o desenvolvimento local e o acesso remoto do projeto, assume-se que o SO utilizado é um Linux Ubuntu. 
+A seguir, encontra-se um tutorial de como instalar todas as depedências e configurações necessárias para o desenvolvimento local e o acesso remoto do projeto, assume-se que o SO utilizado é um Linux Ubuntu. 
 
 ## Banco de dados
 
