@@ -27,6 +27,9 @@ You will see backup labels like *20250831-205757F" were you have date-id-type an
 > [!IMPORTANT]
 > If you want to restore to a specific backup use the flag --set=BACKUP_LABEL
 
+> [!IMPORTANT]
+> If you want to restore to a specific TIME use the following flags --type=time --target="2025-10-20  15:00:00" --target-action=promote
+
 #### 1 - Setup the environment
 
 First stop the postgres, rename the old cluster folder (main -> old_main) and create a new one were the backup will be set
@@ -85,22 +88,44 @@ sudo -u postgres pgbackrest --stanza=main restore \
   --log-level-console=info
 ```
 
+Fix the permissions:
+```bash
+sudo chown -R postgres:postgres /var/lib/postgresql/restore_data
+```
+
 #### 2 - Start a PostgreSQL instance pointing to this folder
 
 ```bash
-sudo -u postgres /usr/lib/postgresql/16/bin/pg_ctl \
-  -D /var/lib/postgresql/restore_temp \
-  -l logfile start
+sudo -u postgres /usr/lib/postgresql/16/bin/pg_ctl start \
+  -D /var/lib/postgresql/restore_temp -o "-p 5433" \
+  -l /tmp/database_restore.log
 ```
 
 #### 3 - Export the database with `pg_dump`
 
-Connect to new instance and export the database:
+Connect to the new instance and export the database:
 
 ```bash
-pg_dump -h localhost -p 5433 -U postgres database_name > /tmp/database_backup.sql
+pg_dump --clean --create -h localhost -p 5433 -U postgres database_name > /tmp/database_dump.sql
 ```
-*Use the port created on step 2, default is 5432 but you have already a instance running on it* 
+*Use the port created on step 2, default is 5432 but you have already a instance running on it*
+
+The `--clean`and `--create` flags are for drop the database and create database respectively.
+
+#### 4 - Import the database to the main instance
+
+Now we must run the dump:
+
+```bash
+psql -U postgres -d database_name -f /tmp/database_dump.sql
+``
+
+Now we must stop and remove the temporary cluster:
+```bash
+sudo -u postgres pg_ctl -D /var/lib/postgresql/restore_temp stop
+sudo rm -rf /var/lib/postgresql/restore_temp
+```
+
 
 ## How to upload the backup to Google Drive?
 
