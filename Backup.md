@@ -10,9 +10,22 @@ Down bellow you will find how to config this libraries, also the config files, s
 
 ## How to perform a backup?
 
+### Commands
+List the backup history:
+```bash
+pgbackrest info
+```
+You will see backup labels like *20250831-205757F" were you have date-id-type and type can be F - full, D - differential, I - incremental. Also you can see the start/stop timestamp, the database size, the database backup side, the repository backup size (the most important).
+
 ### Setup
 
 ### First Scenario - Restore the entire cluster from zero
+
+> [!IMPORTANT]
+> Here we assume that you correctly setup your backup environment and you have a main stanza
+
+> [!IMPORTANT]
+> If you want to restore to a specific backup use the flag --set=BACKUP_LABEL
 
 #### 1 - Setup the environment
 
@@ -32,7 +45,7 @@ sudo -u postgres pgbackrest --stanza=main restore \
   --log-level-console=info
 ```
 
-### 3 - Start the postgres
+#### 3 - Start the postgres
 
 Run this command:
 ```bash
@@ -58,6 +71,36 @@ sudo systemctl start postgresql
 ```
 
 ### Second Scenario - Restore only a specific data base and not the entire cluster
+
+The pgBackRest haven't a command to restore only a db, so the way to do that is:
+
+#### 1 - Restore the entire cluster on a temporary folder
+
+The following command will restore the cluster on a temporary folder (restore_temp):
+
+```bash
+sudo -u postgres pgbackrest --stanza=main restore \
+  --delta \
+  --db-path=/var/lib/postgresql/restore_temp \
+  --log-level-console=info
+```
+
+#### 2 - Start a PostgreSQL instance pointing to this folder
+
+```bash
+sudo -u postgres /usr/lib/postgresql/16/bin/pg_ctl \
+  -D /var/lib/postgresql/restore_temp \
+  -l logfile start
+```
+
+#### 3 - Export the database with `pg_dump`
+
+Connect to new instance and export the database:
+
+```bash
+pg_dump -h localhost -p 5433 -U postgres database_name > /tmp/database_backup.sql
+```
+*Use the port created on step 2, default is 5432 but you have already a instance running on it* 
 
 ## How to upload the backup to Google Drive?
 
