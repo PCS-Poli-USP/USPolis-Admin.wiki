@@ -12,7 +12,52 @@ Down bellow you will find how to config this libraries, also the config files, s
 
 ### Setup
 
-### Commands
+### First Scenario - Restore the entire cluster from zero
+
+#### 1 - Setup the environment
+
+First stop the postgres, rename the old cluster folder (main -> old_main) and create a new one were the backup will be set
+
+```bash
+sudo systemctl stop postgresql
+sudo mv /var/lib/postgresql/16/main /var/lib/postgresql/16/old_main
+sudo mkdir /var/lib/postgresql/16/main
+sudo chown postgres:postgres /var/lib/postgresql/16/main
+```
+
+#### 2 - Restore with pgBackRest
+```bash
+sudo -u postgres pgbackrest --stanza=main restore \
+  --delta \
+  --log-level-console=info
+```
+
+### 3 - Start the postgres
+
+Run this command:
+```bash
+sudo systemctl start postgresql
+```
+
+If everything is okay, the cluster is now running with backup data and you can delete the old_main folder:
+```bash
+sudo systemctl stop postgresql
+sudo rm -rf /var/lib/postgresql/16/main
+sudo systemctl start postgresql
+```
+
+If anything wrong happens you have the old_main folder to restore
+what you have done, just do:
+
+```bash
+sudo systemctl stop postgresql
+sudo rm -rf /var/lib/postgresql/16/main
+sudo mv /var/lib/postgresql/16/old_main /var/lib/postgresql/16/main
+sudo chown postgres:postgres /var/lib/postgresql/16/main
+sudo systemctl start postgresql
+```
+
+### Second Scenario - Restore only a specific data base and not the entire cluster
 
 ## How to upload the backup to Google Drive?
 
