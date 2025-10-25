@@ -15,9 +15,13 @@ List the backup history:
 ```bash
 pgbackrest info
 ```
-You will see backup labels like *20250831-205757F" were you have date-id-type and type can be F - full, D - differential, I - incremental. Also you can see the start/stop timestamp, the database size, the database backup side, the repository backup size (the most important).
+You will see backup labels like **20250831-205757F** were you have date-id-type. 
 
-### Setup
+Type can be F - full, D - differential, I - incremental. 
+
+Also you can see the start/stop timestamp, the database size, the database backup side, the repository backup size (the most important).
+
+### Setup and Config
 
 ### First Scenario - Restore the entire cluster from zero
 
