@@ -12,7 +12,10 @@ Down bellow you will find backup concepts, how to config this libraries, also th
 
 ## How to perform a backup?
 
-### Commands
+### Setup, config and main commands
+
+#### History and configuration
+
 List the backup history:
 ```bash
 pgbackrest info
@@ -23,7 +26,47 @@ Type can be F - full, D - differential, I - incremental.
 
 Also you can see the start/stop timestamp, the database size, the database backup side, the repository backup size (the most important).
 
-### Setup and Config
+#### Validate configuration
+
+Check if `pgbackrest.conf`, folders, permissions is correct
+
+```bash
+pgbackrest check
+```
+
+#### Backups
+
+Full backup of the entire cluster.
+
+```bash
+pgbackrest --stanza=main backup --type=full
+```
+Diferential backup, copying all files since the last full backup. 
+
+```bash
+pgbackrest --stanza=main backup --type=diff
+```
+
+Incremental backup, copying all files since the last backup of any type.
+
+```bash
+pgbackrest --stanza=main backup --type=incr
+```
+
+#### Restore a backup
+
+```bash
+pgbackrest --stanza=main restore --type=default --delta --target-dir=/var/lib/postgresql/data
+```
+
+The `--delta` ignores files that not change, the `--target-dir` specifies were the restore files will be put.
+
+To restore in a point on time (PITR) use:
+```bash
+pgbackrest --stanza=main restore --type=time \
+  --target="2025-10-27 20:30:00" \
+  --target-action=promote
+```
 
 ### First Scenario - Restore the entire cluster from zero
 
