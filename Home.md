@@ -10,7 +10,7 @@ Welcome! USPolis is split across two repositories:
 - [Setup the environment](Setup-the-enviroment) — local dev setup for both repos
 - [Backend](Backend) — backend architecture, route tiers, permissions, layering
 - [Frontend](Frontend) — frontend architecture, routing, state, conventions
-- [Database and Models](Database-and-Models) — full schema reference (tables, columns, relationships)
+- [Database and Models](Database-and-Models) — full schema reference (tables, columns, relationships), split into [Buildings & Scheduling](Buildings-and-Scheduling), [Academic & Curriculum](Academic-and-Curriculum), [Users & Permissions](Users-and-Permissions), [Forum, Feedback & Ops](Forum-Feedback-and-Ops), and [Data Types](Data-Types)
 - [Deploy](Deploy) — how each repo ships to production
 - [Backup](Backup) — production database backup setup (pgBackrest/rclone/msmtp/cron)
 
